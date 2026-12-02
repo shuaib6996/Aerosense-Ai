@@ -25,7 +25,23 @@
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #04070f; color: #f8fafc; }
+        *, ::before, ::after { box-sizing: border-box; }
+        html, body {
+            overflow-x: hidden;
+            max-width: 100vw;
+            width: 100%;
+            margin: 0;
+            padding: 0;
+            -webkit-text-size-adjust: 100%;
+        }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: #04070f;
+            color: #f8fafc;
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+        input, textarea, select, button { max-width: 100%; }
         .bento { background: #0b1120; border: 1px solid rgba(56, 189, 248, 0.12); }
         .bento:hover { border-color: rgba(56, 189, 248, 0.28); }
         .glow-cyan { box-shadow: 0 0 25px -5px rgba(6, 182, 212, 0.25); }
@@ -37,7 +53,7 @@
         ::-webkit-scrollbar-thumb:hover { background: #334155; }
     </style>
 </head>
-<body class="min-h-screen p-3 md:p-8 space-y-6">
+<body class="min-h-screen p-2.5 sm:p-4 md:p-8 space-y-4 sm:space-y-6 overflow-x-hidden max-w-full w-full">
 
     <!-- Top Floating Toast Notification -->
     <div id="toast" class="fixed top-5 right-5 z-50 transform transition-all duration-300 translate-y-[-120%] opacity-0 pointer-events-none">
@@ -55,28 +71,28 @@
     <!-- ========================================== -->
     <!-- SECURE GOOGLE AUTH LOGIN SCREEN GATEWAY    -->
     <!-- ========================================== -->
-    <div id="admin-login-screen" class="min-h-[88vh] flex items-center justify-center p-4 relative z-40">
-        <div class="w-full max-w-md bento rounded-3xl p-7 md:p-8 border border-cyan-500/30 shadow-2xl shadow-cyan-950/60 text-center space-y-6 relative overflow-hidden backdrop-blur-xl">
+    <div id="admin-login-screen" class="min-h-[88vh] flex items-center justify-center p-2.5 sm:p-4 relative z-40 max-w-full overflow-hidden">
+        <div class="w-full max-w-md bento rounded-3xl p-5 sm:p-7 md:p-8 border border-cyan-500/30 shadow-2xl shadow-cyan-950/60 text-center space-y-5 sm:space-y-6 relative overflow-hidden backdrop-blur-xl">
             <!-- Glowing ambient background -->
             <div class="absolute -top-24 -right-24 w-52 h-52 bg-cyan-500/15 rounded-full blur-3xl pointer-events-none"></div>
             <div class="absolute -bottom-24 -left-24 w-52 h-52 bg-blue-600/15 rounded-full blur-3xl pointer-events-none"></div>
 
             <!-- Logo & Brand Header -->
             <div class="space-y-3 relative z-10">
-                <div class="w-20 h-20 mx-auto rounded-3xl bg-gradient-to-tr from-cyan-500 to-blue-600 text-slate-950 flex items-center justify-center font-black text-3xl shadow-xl shadow-cyan-500/25 ring-4 ring-cyan-500/20">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto rounded-3xl bg-gradient-to-tr from-cyan-500 to-blue-600 text-slate-950 flex items-center justify-center font-black text-2xl sm:text-3xl shadow-xl shadow-cyan-500/25 ring-4 ring-cyan-500/20">
                     <i class="fa-solid fa-satellite-dish"></i>
                 </div>
                 <div>
                     <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-[10px] font-black uppercase tracking-wider mb-1.5">
                         <i class="fa-solid fa-shield-halved text-[9px]"></i> Protected Admin Portal
                     </div>
-                    <h2 class="text-2xl font-black text-white tracking-tight">AeroSense AI™</h2>
+                    <h2 class="text-xl sm:text-2xl font-black text-white tracking-tight">AeroSense AI™</h2>
                     <p class="text-xs text-slate-400 mt-1 font-medium">Cloud Command Center & Telemetry Hub</p>
                 </div>
             </div>
 
             <!-- Security Notice & Features -->
-            <div class="bg-slate-900/70 rounded-2xl p-4 border border-slate-800 text-left space-y-2.5 text-xs text-slate-300 relative z-10">
+            <div class="bg-slate-900/70 rounded-2xl p-3.5 sm:p-4 border border-slate-800 text-left space-y-2 text-xs text-slate-300 relative z-10">
                 <div class="flex items-center gap-2.5 text-slate-300">
                     <i class="fa-solid fa-user-shield text-cyan-400 text-sm shrink-0"></i>
                     <span>Only authorized Firebase owner credentials permitted</span>
@@ -96,7 +112,7 @@
             </div>
 
             <!-- Owner Security Notice -->
-            <div class="px-4 py-2.5 rounded-2xl bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs font-semibold flex items-center gap-2.5 relative z-10">
+            <div class="px-3.5 py-2.5 rounded-2xl bg-cyan-500/10 border border-cyan-500/25 text-cyan-300 text-xs font-semibold flex items-center gap-2.5 relative z-10">
                 <i class="fa-solid fa-shield-halved text-cyan-400 text-base shrink-0"></i>
                 <div class="text-left">
                     <p class="font-bold text-white">Owner Security Gate</p>
@@ -116,7 +132,7 @@
                     <label for="login-email" class="block text-[11px] font-black text-slate-300 uppercase tracking-wider">Owner Email</label>
                     <div class="relative">
                         <i class="fa-solid fa-envelope absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
-                        <input id="login-email" type="email" required autocomplete="username" placeholder="Enter admin email" class="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-800/80 border border-slate-700/80 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 text-white text-sm outline-none transition font-medium placeholder-slate-500">
+                        <input id="login-email" type="email" required autocomplete="username" placeholder="Enter admin email" class="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-800/80 border border-slate-700/80 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 text-white text-sm outline-none transition font-medium placeholder-slate-500 box-border">
                     </div>
                 </div>
 
@@ -124,7 +140,7 @@
                     <label for="login-password" class="block text-[11px] font-black text-slate-300 uppercase tracking-wider">Admin Password</label>
                     <div class="relative">
                         <i class="fa-solid fa-lock absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 text-sm"></i>
-                        <input id="login-password" type="password" required autocomplete="current-password" placeholder="Enter admin password" class="w-full pl-11 pr-12 py-3 rounded-2xl bg-slate-800/80 border border-slate-700/80 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 text-white text-sm outline-none transition font-medium placeholder-slate-500">
+                        <input id="login-password" type="password" required autocomplete="current-password" placeholder="Enter admin password" class="w-full pl-11 pr-12 py-3 rounded-2xl bg-slate-800/80 border border-slate-700/80 focus:border-cyan-400 focus:ring-1 focus:ring-cyan-400 text-white text-sm outline-none transition font-medium placeholder-slate-500 box-border">
                         <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-cyan-300 transition p-1">
                             <i id="password-toggle-icon" class="fa-solid fa-eye text-sm"></i>
                         </button>
@@ -148,58 +164,58 @@
         </div>
     </div>
 
-    <div id="admin-dashboard-root" class="max-w-7xl mx-auto space-y-6 hidden">
+    <div id="admin-dashboard-root" class="max-w-7xl mx-auto space-y-4 sm:space-y-6 w-full max-w-full overflow-hidden hidden">
 
         <!-- 1. HEADER & OWNER PROFILE -->
-        <header class="bento rounded-3xl p-5 md:p-6 flex flex-col xl:flex-row xl:items-center justify-between gap-4 min-h-[96px]">
-            <div class="flex items-center gap-4 shrink-0">
-                <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-cyan-500 to-blue-600 text-slate-950 flex items-center justify-center font-black text-2xl shadow-lg shadow-cyan-500/20 shrink-0">
+        <header class="bento rounded-3xl p-4 sm:p-5 md:p-6 flex flex-col xl:flex-row xl:items-center justify-between gap-4 min-h-[96px]">
+            <div class="flex items-center gap-3 sm:gap-4 shrink-0 min-w-0">
+                <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl bg-gradient-to-tr from-cyan-500 to-blue-600 text-slate-950 flex items-center justify-center font-black text-xl sm:text-2xl shadow-lg shadow-cyan-500/20 shrink-0">
                     <i class="fa-solid fa-satellite-dish"></i>
                 </div>
-                <div>
-                    <div class="flex items-center gap-2 flex-wrap sm:flex-nowrap">
-                        <h1 class="text-xl md:text-2xl font-black text-white tracking-tight whitespace-nowrap">AeroSense AI™ Super Admin</h1>
-                        <span class="px-2.5 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-[10px] font-black uppercase tracking-wider shrink-0">Cloud Hub v2.6</span>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <h1 class="text-base sm:text-xl md:text-2xl font-black text-white tracking-tight break-words">AeroSense AI™ Super Admin</h1>
+                        <span class="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-[10px] font-black uppercase tracking-wider shrink-0">Cloud Hub v2.6</span>
                     </div>
-                    <p class="text-xs text-slate-400 mt-0.5">Owner: <span class="text-slate-200 font-bold">Shuaib Jaxon</span> | Touchless Hand Gesture OS Control</p>
+                    <p class="text-xs text-slate-400 mt-0.5 truncate">Owner: <span class="text-slate-200 font-bold">Shuaib Jaxon</span> | Touchless Hand Gesture OS Control</p>
                 </div>
             </div>
 
             <!-- Header Quick Actions, Install Button & Authenticated Profile -->
-            <div class="flex items-center gap-2.5 shrink-0 flex-wrap sm:flex-nowrap">
-                <div id="cloud-status-badge" class="w-[120px] px-3 py-2 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-bold flex items-center justify-center gap-2 shrink-0 select-none" title="Live Firebase Cloud Engine">
+            <div class="flex items-center gap-2 shrink-0 flex-wrap w-full xl:w-auto">
+                <div id="cloud-status-badge" class="min-w-[90px] w-auto px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 sm:gap-2 shrink-0 select-none" title="Live Firebase Cloud Engine">
                     <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse shrink-0"></span>
-                    <span id="cloud-status-text" class="truncate font-black text-[11px] uppercase tracking-wider">Connecting...</span>
+                    <span id="cloud-status-text" class="truncate font-black text-[10px] sm:text-[11px] uppercase tracking-wider">Connecting...</span>
                 </div>
 
                 <!-- PWA Install Button -->
-                <button id="btn-header-install" onclick="triggerPWAInstall()" type="button" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-cyan-500/20 to-blue-500/20 hover:from-cyan-500/30 hover:to-blue-500/30 border border-cyan-500/40 text-cyan-300 font-black text-xs flex items-center gap-2 transition shrink-0 shadow-lg shadow-cyan-500/10 cursor-pointer" title="Install on Laptop or Mobile">
+                <button id="btn-header-install" onclick="triggerPWAInstall()" type="button" class="px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-gradient-to-r from-cyan-500/20 to-blue-500/20 hover:from-cyan-500/30 hover:to-blue-500/30 border border-cyan-500/40 text-cyan-300 font-black text-[11px] sm:text-xs flex items-center gap-1.5 transition shrink-0 shadow-lg shadow-cyan-500/10 cursor-pointer" title="Install on Laptop or Mobile">
                     <i class="fa-solid fa-download text-cyan-400"></i>
                     <span>Install App</span>
                 </button>
 
-                <button onclick="fetchRealTelemetryData(true)" class="px-3.5 py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 font-bold text-xs flex items-center gap-2 transition shrink-0" title="Refresh Live Data from Cloud">
+                <button onclick="fetchRealTelemetryData(true)" class="px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-cyan-500/15 hover:bg-cyan-500/25 border border-cyan-500/40 text-cyan-300 font-bold text-[11px] sm:text-xs flex items-center gap-1.5 transition shrink-0" title="Refresh Live Data from Cloud">
                     <i id="icon-refresh-header" class="fa-solid fa-arrows-rotate text-cyan-400"></i>
                     <span>Refresh</span>
                 </button>
-                <button onclick="openFirebaseSettingsModal()" class="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-xs flex items-center gap-2 transition shrink-0">
+                <button onclick="openFirebaseSettingsModal()" class="px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-white font-bold text-[11px] sm:text-xs flex items-center gap-1.5 transition shrink-0">
                     <i class="fa-solid fa-fire text-amber-400"></i>
                     <span>Firebase</span>
                 </button>
-                <button onclick="exportFullConfigJSON()" class="px-3.5 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-xs flex items-center gap-2 shadow-lg shadow-cyan-500/20 transition shrink-0">
+                <button onclick="exportFullConfigJSON()" class="px-2.5 py-1.5 sm:px-3.5 sm:py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-black text-[11px] sm:text-xs flex items-center gap-1.5 shadow-lg shadow-cyan-500/20 transition shrink-0">
                     <i class="fa-solid fa-code"></i>
                     <span>JSON</span>
                 </button>
 
                 <!-- Google Authenticated Profile Badge -->
-                <div id="admin-user-profile-badge" class="flex items-center gap-2 px-2.5 py-1 rounded-2xl bg-slate-900/90 border border-cyan-500/30 shrink-0">
-                    <img id="admin-user-avatar" src="assets/admin-icon-192.png" alt="Admin" class="w-7 h-7 rounded-full border border-cyan-400/50 object-cover shrink-0">
+                <div id="admin-user-profile-badge" class="flex items-center gap-1.5 sm:gap-2 px-2 py-1 rounded-2xl bg-slate-900/90 border border-cyan-500/30 shrink-0">
+                    <img id="admin-user-avatar" src="assets/admin-icon-192.png" alt="Admin" class="w-6 h-6 sm:w-7 sm:h-7 rounded-full border border-cyan-400/50 object-cover shrink-0">
                     <div class="hidden sm:block text-left text-xs leading-tight">
                         <p id="admin-user-name" class="font-extrabold text-white truncate max-w-[100px]">Admin</p>
                         <p id="admin-user-email" class="text-[9px] text-slate-400 truncate max-w-[120px]">admin@gmail.com</p>
                     </div>
-                    <button onclick="handleAdminSignOut()" type="button" class="ml-1 w-7 h-7 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-400 flex items-center justify-center transition cursor-pointer" title="Sign Out of Admin">
-                        <i class="fa-solid fa-right-from-bracket text-[11px]"></i>
+                    <button onclick="handleAdminSignOut()" type="button" class="ml-0.5 sm:ml-1 w-6 h-6 sm:w-7 sm:h-7 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/30 text-rose-400 flex items-center justify-center transition cursor-pointer" title="Sign Out of Admin">
+                        <i class="fa-solid fa-right-from-bracket text-[10px] sm:text-[11px]"></i>
                     </button>
                 </div>
             </div>
@@ -294,13 +310,13 @@
                 <!-- Left Column: Real-Time Live Activity Stream -->
                 <div class="lg:col-span-7 bento rounded-3xl p-5 md:p-6 flex flex-col justify-between min-h-[520px]">
                     <div class="flex flex-col flex-1">
-                        <div class="flex items-center justify-between border-b border-slate-800/80 pb-3 mb-3 shrink-0">
-                            <div class="flex items-center gap-2">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-slate-800/80 pb-3 mb-3 shrink-0">
+                            <div class="flex items-center gap-2 flex-wrap">
                                 <i class="fa-solid fa-satellite text-cyan-400 text-sm"></i>
                                 <h3 class="text-xs font-black text-white uppercase tracking-wider">Live Action Stream</h3>
                                 <span id="event-count-badge" class="px-2 py-0.5 rounded-md bg-cyan-500/10 text-cyan-400 text-[10px] font-bold">0 events</span>
                             </div>
-                            <div class="flex items-center gap-1 text-[11px] font-bold text-slate-400">
+                            <div class="flex flex-wrap items-center gap-1 text-[11px] font-bold text-slate-400">
                                 <button onclick="filterActivityFeed('ALL')" id="filter-all" class="px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-300">All</button>
                                 <button onclick="filterActivityFeed('GESTURE')" id="filter-gesture" class="px-2.5 py-1 rounded-lg hover:bg-slate-800 text-slate-400">Gestures</button>
                                 <button onclick="filterActivityFeed('APP')" id="filter-app" class="px-2.5 py-1 rounded-lg hover:bg-slate-800 text-slate-400">Apps</button>
@@ -314,9 +330,9 @@
                         </div>
                     </div>
 
-                    <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px] text-slate-400 shrink-0 mt-3">
-                        <span class="flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                    <div class="pt-3 border-t border-slate-800/80 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-[11px] text-slate-400 shrink-0 mt-3">
+                        <span class="flex items-center gap-1.5 flex-wrap">
+                            <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
                             <span>Auto-syncing via Firestore: <code class="text-cyan-300 font-mono">aerosense_events</code></span>
                         </span>
                         <span id="last-event-ping" class="text-slate-500 font-medium">Listening for events...</span>
@@ -402,7 +418,7 @@
                                 <span id="hold-menu-total-badge" class="px-2 py-0.5 rounded-full bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-[10px] font-bold">0 actions</span>
                             </div>
 
-                            <div class="grid grid-cols-2 gap-2 text-xs">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
                                 <!-- Menu Opened -->
                                 <div class="p-2.5 rounded-xl bg-slate-900/90 border border-slate-800 flex items-center justify-between">
                                     <div class="flex items-center gap-2 min-w-0">
@@ -491,16 +507,16 @@
                     </div>
                 </div>
 
-                <div class="overflow-x-auto min-h-[160px]">
-                    <table class="w-full text-left text-xs table-fixed">
+                <div class="overflow-x-auto min-h-[160px] -mx-1 sm:mx-0 px-1 sm:px-0">
+                    <table class="min-w-[620px] w-full text-left text-xs">
                         <thead>
-                            <tr class="text-slate-400 border-b border-slate-800 text-[11px] uppercase tracking-wider font-extrabold">
-                                <th class="pb-3 px-3 w-[28%]">Device & Hardware</th>
-                                <th class="pb-3 px-3 w-[12%]">Status</th>
-                                <th class="pb-3 px-3 w-[18%]">OS / App Version</th>
-                                <th class="pb-3 px-3 w-[14%]">Total Gestures</th>
-                                <th class="pb-3 px-3 w-[16%]">Last Action</th>
-                                <th class="pb-3 px-3 w-[12%]">Last Seen</th>
+                            <tr class="text-slate-400 border-b border-slate-800 text-[11px] uppercase tracking-wider font-extrabold whitespace-nowrap">
+                                <th class="pb-3 px-3 min-w-[160px]">Device & Hardware</th>
+                                <th class="pb-3 px-3 min-w-[85px]">Status</th>
+                                <th class="pb-3 px-3 min-w-[140px]">OS / App Version</th>
+                                <th class="pb-3 px-3 min-w-[110px]">Total Gestures</th>
+                                <th class="pb-3 px-3 min-w-[120px]">Last Action</th>
+                                <th class="pb-3 px-3 min-w-[95px]">Last Seen</th>
                             </tr>
                         </thead>
                         <tbody id="devices-table-body" class="divide-y divide-slate-800/60 font-medium">
@@ -516,7 +532,7 @@
 
             <!-- LEFT COLUMN: Module 2 - Live Remote Config & Gesture Tuning (7 Cols) -->
             <section class="lg:col-span-7 bento rounded-3xl p-6 space-y-6">
-                <div class="flex items-center justify-between border-b border-slate-800/80 pb-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-slate-800/80 pb-4">
                     <div>
                         <div class="flex items-center gap-2">
                             <i class="fa-solid fa-sliders text-cyan-400"></i>
@@ -524,7 +540,7 @@
                         </div>
                         <p class="text-xs text-slate-400 mt-0.5">Tune gesture physics instantly across all phones — <strong class="text-cyan-300">Zero APK Rebuild</strong></p>
                     </div>
-                    <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-[10px] font-bold">Auto-Sync On App Launch</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-[10px] font-bold w-fit">Auto-Sync On App Launch</span>
                 </div>
 
                 <!-- Sliders Grid -->
@@ -656,7 +672,7 @@
             <!-- RIGHT COLUMN: Module 3 - OTA Updates & Version Publisher (5 Cols) -->
             <section class="lg:col-span-5 bento rounded-3xl p-6 space-y-6 flex flex-col justify-between">
                 <div class="space-y-4">
-                    <div class="flex items-center justify-between border-b border-slate-800/80 pb-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 border-b border-slate-800/80 pb-4">
                         <div>
                             <div class="flex items-center gap-2">
                                 <i class="fa-solid fa-rocket text-emerald-400"></i>
@@ -664,11 +680,11 @@
                             </div>
                             <p class="text-xs text-slate-400 mt-0.5">Push in-app release alerts & emergency kill-switch</p>
                         </div>
-                        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-[10px] font-bold">In-App Prompt</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 border border-emerald-500/20 text-emerald-300 text-[10px] font-bold w-fit">In-App Prompt</span>
                     </div>
 
                     <!-- Version Inputs -->
-                    <div class="grid grid-cols-2 gap-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div class="space-y-1">
                             <label class="text-[11px] font-bold text-slate-400">Latest Version Name</label>
                             <input id="ota-version-name" type="text" value="2.5.0" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs font-bold text-white focus:border-cyan-500 focus:outline-none">
@@ -727,14 +743,14 @@
         <!-- MODULE: IN-APP VIDEO TUTORIAL & GESTURE GUIDE MANAGER -->
         <section class="bento rounded-3xl p-6 space-y-5 my-6">
             <div class="flex flex-wrap items-center justify-between border-b border-slate-800/80 pb-4 gap-2">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-2xl bg-red-500/15 border border-red-500/30 flex items-center justify-center text-red-400 shrink-0">
                         <i class="fa-brands fa-youtube text-xl"></i>
                     </div>
-                    <div>
-                        <h2 class="text-base font-black text-white uppercase tracking-wider flex items-center gap-2">
+                    <div class="min-w-0">
+                        <h2 class="text-sm sm:text-base font-black text-white uppercase tracking-wider flex items-center gap-2 flex-wrap">
                             In-App Video Tutorial Manager
-                            <span class="px-2 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-[10px] font-bold">Cloud Hub V2.5</span>
+                            <span class="px-2 py-0.5 rounded-md bg-cyan-500/10 border border-cyan-500/20 text-cyan-300 text-[10px] font-bold shrink-0">Cloud Hub V2.5</span>
                         </h2>
                         <p class="text-xs text-slate-400 mt-0.5">Control YouTube video tutorial link, title, and in-app display in real-time across all user mobile apps</p>
                     </div>
@@ -826,14 +842,14 @@
         <!-- MODULE: GOOGLE ADMOB MONETIZATION SETTINGS -->
         <section class="bento rounded-3xl p-6 space-y-5 my-6">
             <div class="flex flex-wrap items-center justify-between border-b border-slate-800/80 pb-4 gap-2">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-10 h-10 rounded-2xl bg-amber-500/15 border border-amber-500/30 flex items-center justify-center text-amber-400 shrink-0">
                         <i class="fa-solid fa-rectangle-ad text-xl"></i>
                     </div>
-                    <div>
-                        <h2 class="text-base font-black text-white uppercase tracking-wider flex items-center gap-2">
+                    <div class="min-w-0">
+                        <h2 class="text-sm sm:text-base font-black text-white uppercase tracking-wider flex items-center gap-2 flex-wrap">
                             Google AdMob Monetization Center
-                            <span class="px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-300 text-[10px] font-bold">Cloud Sync</span>
+                            <span class="px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-300 text-[10px] font-bold shrink-0">Cloud Sync</span>
                         </h2>
                         <p class="text-xs text-slate-400 mt-0.5">Manage AdMob Ad Unit IDs and in-app ads display in real-time without recompiling the APK</p>
                     </div>
@@ -869,12 +885,12 @@
                 </div>
             </div>
 
-            <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-slate-300 text-[11px] flex items-center justify-between gap-3">
-                <div class="flex items-center gap-2">
-                    <i class="fa-solid fa-shield-halved text-amber-400 text-sm"></i>
+            <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/20 text-slate-300 text-[11px] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <div class="flex items-start sm:items-center gap-2">
+                    <i class="fa-solid fa-shield-halved text-amber-400 text-sm shrink-0 mt-0.5 sm:mt-0"></i>
                     <span>Default IDs are <strong>Official Google Test IDs</strong>. When ready for production, enter your real AdMob unit IDs and click Save.</span>
                 </div>
-                <button onclick="publishAdMobConfigToFirebase()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-black text-xs flex items-center gap-1.5 shadow-md shadow-amber-500/20 active:scale-95 transition shrink-0">
+                <button onclick="publishAdMobConfigToFirebase()" class="w-full sm:w-auto justify-center px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-black text-xs flex items-center gap-1.5 shadow-md shadow-amber-500/20 active:scale-95 transition shrink-0">
                     <i class="fa-solid fa-cloud-arrow-up"></i>
                     <span>Save AdMob Config Live</span>
                 </button>
@@ -1585,7 +1601,7 @@
                 if (iconF) iconF.classList.add('fa-spin');
 
                 if (badge) {
-                    badge.className = 'w-[120px] px-3 py-2 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-bold flex items-center justify-center gap-2 shrink-0 select-none';
+                    badge.className = 'min-w-[90px] w-auto px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 sm:gap-2 shrink-0 select-none';
                     badge.title = `Syncing Firebase (${pid})...`;
                 }
                 if (statusText) statusText.textContent = 'SYNCING...';
@@ -1673,7 +1689,7 @@
                 updateAnalyticsMetrics();
 
                 if (badge) {
-                    badge.className = 'w-[120px] px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold flex items-center justify-center gap-2 shrink-0 select-none';
+                    badge.className = 'min-w-[90px] w-auto px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 sm:gap-2 shrink-0 select-none';
                     badge.title = `Live Cloud: ${pid}`;
                 }
                 if (statusText) statusText.textContent = 'CLOUD LIVE';
@@ -1687,7 +1703,7 @@
             } catch (err) {
                 console.warn('Real telemetry fetch notice:', err);
                 if (badge) {
-                    badge.className = 'w-[120px] px-3 py-2 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold flex items-center justify-center gap-2 shrink-0 select-none';
+                    badge.className = 'min-w-[90px] w-auto px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 sm:gap-2 shrink-0 select-none';
                     badge.title = `Offline: ${pid}`;
                 }
                 if (statusText) statusText.textContent = 'OFFLINE';
@@ -2167,7 +2183,7 @@
                     // Update cloud connection badge
                     const badge = document.getElementById('cloud-status-badge');
                     if (badge) {
-                        badge.className = 'w-[120px] px-3 py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-xs font-bold flex items-center justify-center gap-2 shrink-0 select-none';
+                        badge.className = 'min-w-[90px] w-auto px-2.5 py-1.5 sm:px-3 sm:py-2 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] sm:text-xs font-bold flex items-center justify-center gap-1.5 sm:gap-2 shrink-0 select-none';
                         badge.title = `Live Cloud: ${DEFAULT_FB_CONFIG.projectId}`;
                     }
                     const statusText = document.getElementById('cloud-status-text');

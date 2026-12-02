@@ -1,5 +1,5 @@
 // AeroSense AI Admin Service Worker for PWA
-const CACHE_NAME = 'aerosense-admin-fresh-v4';
+const CACHE_NAME = 'aerosense-admin-fresh-v5';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
