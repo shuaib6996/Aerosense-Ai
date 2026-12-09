@@ -391,6 +391,181 @@
             75%, 100% { transform: scale(2.2); opacity: 0; }
         }
 
+        /* ============================================================== */
+        /* FIRST-LAUNCH INTERACTIVE SPOTLIGHT HOVER TOUR                  */
+        /* ============================================================== */
+        .aero-tour-shield {
+            position: fixed;
+            z-index: 9405;
+            background: transparent;
+            display: none;
+            pointer-events: auto;
+        }
+        #aero-tour-spotlight {
+            position: fixed;
+            z-index: 9410;
+            pointer-events: none;
+            border-radius: 20px;
+            border: 2px solid rgba(34, 211, 238, 0.92);
+            box-shadow:
+                0 0 0 9999px rgba(2, 6, 18, 0.82),
+                0 0 28px 4px rgba(34, 211, 238, 0.45),
+                inset 0 0 16px rgba(34, 211, 238, 0.16);
+            transition:
+                top 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                left 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                width 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                height 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                border-radius 0.38s ease,
+                opacity 0.25s ease,
+                transform 0.22s ease,
+                border-color 0.22s ease,
+                box-shadow 0.22s ease;
+            display: none;
+            opacity: 0;
+        }
+        #aero-tour-spotlight.active {
+            display: block;
+            opacity: 1;
+        }
+        #aero-tour-spotlight.is-hovered {
+            border-color: #67e8f9;
+            transform: scale(1.02);
+            box-shadow:
+                0 0 0 9999px rgba(2, 6, 18, 0.85),
+                0 0 42px 9px rgba(34, 211, 238, 0.72),
+                inset 0 0 26px rgba(52, 211, 153, 0.28);
+        }
+        #aero-tour-pulse-ring {
+            position: absolute;
+            inset: -6px;
+            border-radius: inherit;
+            border: 2px solid rgba(34, 211, 238, 0.65);
+            pointer-events: none;
+            animation: aeroTourPulseRing 2s infinite cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        #aero-tour-ripple {
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: radial-gradient(circle, rgba(34, 211, 238, 0.45) 0%, rgba(16, 185, 129, 0.15) 60%, transparent 100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+        #aero-tour-ripple.firing {
+            animation: aeroTourRippleWave 0.58s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+        #aero-tour-lens {
+            position: fixed;
+            z-index: 9415;
+            display: none;
+            cursor: pointer;
+            border-radius: 20px;
+            background: transparent;
+            transition: top 0.3s ease, left 0.3s ease, width 0.3s ease, height 0.3s ease;
+        }
+        #aero-tour-hover-beacon {
+            position: fixed;
+            z-index: 9418;
+            display: none;
+            pointer-events: none;
+            transition:
+                top 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                left 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.25s ease;
+        }
+        .aero-hover-beacon-pill {
+            width: 32px;
+            height: 32px;
+            border-radius: 9999px;
+            background: linear-gradient(135deg, #22d3ee, #10b981);
+            color: #04070f;
+            border: 2px solid #ffffff;
+            box-shadow: 0 6px 20px rgba(34, 211, 238, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            animation: aeroHoverBob 1.6s infinite ease-in-out;
+        }
+        #aero-tour-tooltip {
+            position: fixed;
+            z-index: 9430;
+            width: min(344px, calc(100vw - 24px));
+            background: linear-gradient(155deg, rgba(11, 19, 38, 0.97), rgba(5, 10, 22, 0.99));
+            border: 1.5px solid rgba(34, 211, 238, 0.55);
+            border-radius: 22px;
+            padding: 12px 14px 11px;
+            box-shadow: 0 22px 60px rgba(0, 0, 0, 0.85), 0 0 32px rgba(6, 182, 212, 0.24);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            display: none;
+            opacity: 0;
+            transform: translateY(8px) scale(0.98);
+            transition:
+                top 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                left 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+                opacity 0.26s ease,
+                transform 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.2s ease;
+        }
+        #aero-tour-tooltip.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0) scale(1);
+        }
+        #aero-tour-tooltip.nudged {
+            animation: aeroTourNudge 0.38s ease;
+            border-color: #67e8f9;
+        }
+        #aero-tour-arrow {
+            position: absolute;
+            width: 14px;
+            height: 14px;
+            background: #0b1326;
+            border-left: 1.5px solid rgba(34, 211, 238, 0.55);
+            border-top: 1.5px solid rgba(34, 211, 238, 0.55);
+            transform: rotate(45deg);
+            pointer-events: none;
+            transition: left 0.3s ease;
+        }
+        #aero-tour-arrow.arrow-top {
+            top: -8px;
+            border-left: 1.5px solid rgba(34, 211, 238, 0.55);
+            border-top: 1.5px solid rgba(34, 211, 238, 0.55);
+            border-right: none;
+            border-bottom: none;
+        }
+        #aero-tour-arrow.arrow-bottom {
+            bottom: -8px;
+            background: #060b18;
+            border-right: 1.5px solid rgba(34, 211, 238, 0.55);
+            border-bottom: 1.5px solid rgba(34, 211, 238, 0.55);
+            border-left: none;
+            border-top: none;
+        }
+        .aero-tour-icon-float {
+            animation: aeroHoverBob 2.2s infinite ease-in-out;
+        }
+        @keyframes aeroTourPulseRing {
+            0% { transform: scale(0.98); opacity: 0.9; }
+            75% { transform: scale(1.09); opacity: 0; }
+            100% { transform: scale(1.09); opacity: 0; }
+        }
+        @keyframes aeroTourRippleWave {
+            0% { opacity: 0.95; transform: scale(0.92); }
+            100% { opacity: 0; transform: scale(1.14); }
+        }
+        @keyframes aeroHoverBob {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-5px) scale(1.06); }
+        }
+        @keyframes aeroTourNudge {
+            0%, 100% { transform: translateY(0) scale(1); }
+            30% { transform: translateY(-4px) scale(1.02); }
+            65% { transform: translateY(2px) scale(0.99); }
+        }
+
     </style>
 </head>
 <body class="h-[100dvh] w-full flex flex-col bg-[#050811] text-slate-100 overflow-hidden">
@@ -613,12 +788,90 @@
     </div>
 
     <!-- Top Toast Feedback -->
-    <div id="aero-toast" class="fixed top-3 left-1/2 -translate-x-1/2 z-[8900] pointer-events-none opacity-0 -translate-y-4 transition-all duration-300 max-w-[90vw]">
+    <div id="aero-toast" class="fixed top-3 left-1/2 -translate-x-1/2 z-[9460] pointer-events-none opacity-0 -translate-y-4 transition-all duration-300 max-w-[90vw]">
         <div class="bg-slate-900/95 backdrop-blur-xl border border-cyan-500/40 px-3.5 py-2 rounded-2xl shadow-2xl flex items-center gap-2.5">
             <span id="toast-emoji" class="text-base shrink-0" style="display:none;"></span>
             <div class="min-w-0">
                 <p id="toast-label" class="text-[9px] font-extrabold uppercase tracking-wider text-cyan-400 truncate">AeroSense AI</p>
                 <p id="toast-message" class="text-xs font-bold text-white truncate">Action Executed</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================== -->
+    <!-- INTERACTIVE FIRST-LAUNCH SPOTLIGHT HOVER TOUR OVERLAY          -->
+    <!-- ============================================================== -->
+    <div id="aero-tour-shield-top" class="aero-tour-shield" onclick="handleTourOutsideTap()"></div>
+    <div id="aero-tour-shield-right" class="aero-tour-shield" onclick="handleTourOutsideTap()"></div>
+    <div id="aero-tour-shield-bottom" class="aero-tour-shield" onclick="handleTourOutsideTap()"></div>
+    <div id="aero-tour-shield-left" class="aero-tour-shield" onclick="handleTourOutsideTap()"></div>
+
+    <div id="aero-tour-spotlight">
+        <div id="aero-tour-pulse-ring"></div>
+        <div id="aero-tour-ripple"></div>
+    </div>
+
+    <div id="aero-tour-lens"></div>
+
+    <div id="aero-tour-hover-beacon">
+        <div class="aero-hover-beacon-pill">
+            <i id="aero-tour-beacon-icon" class="fa-solid fa-hand-pointer"></i>
+        </div>
+    </div>
+
+    <div id="aero-tour-tooltip" role="dialog" aria-modal="true" aria-label="AeroSense AI Interactive Spotlight Tour">
+        <div id="aero-tour-arrow" class="arrow-top"></div>
+
+        <!-- Tooltip Top Meta Bar -->
+        <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2 min-w-0">
+                <div id="aero-tour-icon-wrap" class="w-7 h-7 rounded-xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 flex items-center justify-center text-xs shrink-0 aero-tour-icon-float">
+                    <i id="aero-tour-icon" class="fa-solid fa-wand-magic-sparkles"></i>
+                </div>
+                <span id="aero-tour-step-badge" class="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/35 text-cyan-300 text-[9px] font-black uppercase tracking-wider truncate">
+                    Step 1 / 7
+                </span>
+            </div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+                <div class="flex items-center bg-slate-900/95 rounded-lg p-0.5 border border-cyan-500/30 text-[9px] font-extrabold">
+                    <button type="button" id="aero-tour-lang-en" onclick="setSpotlightTourLang('en')" class="px-1.5 py-0.5 rounded bg-cyan-500 text-slate-950 font-black transition">EN</button>
+                    <button type="button" id="aero-tour-lang-hi" onclick="setSpotlightTourLang('hi')" class="px-1.5 py-0.5 rounded text-slate-400 hover:text-white transition">हिंदी</button>
+                </div>
+                <button type="button" id="aero-tour-skip-btn" onclick="finishSpotlightTour(true)"
+                    class="px-2 py-1 rounded-lg bg-slate-900/90 hover:bg-slate-800 border border-slate-700/80 text-[10px] font-bold text-slate-400 hover:text-white transition active:scale-95">
+                    Skip
+                </button>
+            </div>
+        </div>
+
+        <!-- Title & Description -->
+        <div class="space-y-1.5">
+            <h3 id="aero-tour-title" class="text-sm font-black text-white leading-snug tracking-tight"></h3>
+            <p id="aero-tour-desc" class="text-[11px] text-slate-300 leading-relaxed font-medium"></p>
+        </div>
+
+        <!-- Interactive Hover Hint Pill -->
+        <div id="aero-tour-hint-bar" class="mt-2.5 px-2.5 py-1.5 rounded-xl bg-cyan-500/10 border border-cyan-500/25 flex items-center gap-2 text-[10px] font-bold text-cyan-200 transition-all duration-200">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyan-400 animate-ping shrink-0"></span>
+            <span id="aero-tour-hint-text" class="leading-snug"></span>
+        </div>
+
+        <!-- Footer: Clickable Step Dots & Navigation Buttons -->
+        <div class="mt-3 pt-2.5 border-t border-slate-800/90 flex items-center justify-between gap-2">
+            <div id="aero-tour-dots" class="flex items-center gap-1.5"></div>
+
+            <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" id="aero-tour-prev-btn" onclick="prevSpotlightStep()"
+                    class="px-2.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-slate-300 font-extrabold text-[11px] active:scale-95 transition hidden">
+                    <i class="fa-solid fa-chevron-left text-[9px] mr-0.5"></i>
+                    <span id="aero-tour-prev-label">Back</span>
+                </button>
+                <button type="button" id="aero-tour-next-btn" onclick="nextSpotlightStep()"
+                    class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-cyan-400 via-sky-400 to-emerald-400 hover:brightness-110 text-slate-950 font-black text-[11px] shadow-lg shadow-cyan-500/25 active:scale-95 transition flex items-center gap-1.5">
+                    <span id="aero-tour-next-label">Next</span>
+                    <i id="aero-tour-next-icon" class="fa-solid fa-arrow-right text-[10px]"></i>
+                </button>
             </div>
         </div>
     </div>
@@ -645,6 +898,12 @@
                 </div>
 
                 <div class="flex items-center gap-1.5 shrink-0">
+                    <button id="header-tour-btn" type="button" onclick="startSpotlightTour(true)"
+                        class="AirClickable relative w-8 h-8 rounded-xl bg-cyan-500/10 hover:bg-cyan-500/20 border border-cyan-500/35 text-cyan-300 hover:text-white flex items-center justify-center text-xs active:scale-95 transition cursor-pointer"
+                        title="Interactive App Guide Tour" aria-label="Interactive App Guide Tour">
+                        <i class="fa-solid fa-circle-question text-sm"></i>
+                    </button>
+
                     <button id="header-notif-btn" type="button" onclick="openNotificationsModal()"
                         class="AirClickable relative w-8 h-8 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800/80 text-slate-300 hover:text-white flex items-center justify-center text-xs active:scale-95 transition cursor-pointer"
                         title="Notifications & Announcements">
@@ -661,7 +920,7 @@
             </div>
 
             <!-- Action Pills -->
-            <div class="grid grid-cols-2 gap-1.5 w-full">
+            <div id="header-quick-pills" class="grid grid-cols-2 gap-1.5 w-full">
                 <button onclick="openFoldHoldMenu()" class="AirClickable h-8 px-2 rounded-xl bg-indigo-500/15 border border-indigo-500/40 text-indigo-300 text-[11px] font-extrabold flex items-center justify-center gap-1.5 whitespace-nowrap active:scale-95 transition">
                     <i class="fa-solid fa-up-down-left-right text-[10px] shrink-0"></i>
                     <span>Hold Menu</span>
@@ -675,7 +934,7 @@
         </header>
 
         <!-- 3. MAIN SCROLLABLE VIEWPORT -->
-        <main class="flex-1 min-h-0 w-full overflow-y-auto no-scrollbar p-3 pb-3 flex flex-col">
+        <main id="app-main-scroll" class="flex-1 min-h-0 w-full overflow-y-auto no-scrollbar p-3 pb-3 flex flex-col">
 
             <!-- VIEW 1: START & APPS -->
             <section id="view-launcher" class="flex-1 min-h-full flex flex-col justify-between gap-3">
@@ -728,7 +987,7 @@
                 </div>
 
                 <!-- 2. System Control Permissions Card -->
-                <div class="bento-card rounded-3xl p-3.5 sm:p-4 space-y-3 shrink-0">
+                <div id="home-perm-card" class="bento-card rounded-3xl p-3.5 sm:p-4 space-y-3 shrink-0">
                     <div class="flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2 min-w-0">
                             <div class="w-7 h-7 rounded-xl bg-cyan-500/15 border border-cyan-500/40 flex items-center justify-center text-cyan-300 shrink-0">
@@ -786,7 +1045,7 @@
                 </div>
 
                 <!-- Top Pill Tabs: Gestures | Indicator | Controls -->
-                <div class="bg-[#16181f] p-1.5 rounded-full flex items-center gap-1.5 border border-white/5 select-none">
+                <div id="tour-settings-tabs" class="bg-[#16181f] p-1.5 rounded-full flex items-center gap-1.5 border border-white/5 select-none">
                     <button type="button" onclick="switchSettingsTab('gestures')" id="stab-gestures"
                         class="AirKeyTarget flex-1 min-h-[40px] py-2 px-3 rounded-full font-extrabold text-xs bg-[#465fff] text-white transition active:scale-95 cursor-pointer touch-manipulation">
                         Gestures
@@ -1765,6 +2024,25 @@
                     </div>
                 </div>
 
+                <!-- 3.5 Interactive App Guide Replay Card -->
+                <div id="more-tour-card" class="bento-card rounded-3xl p-4 space-y-2.5 border border-cyan-500/35 bg-gradient-to-r from-cyan-950/35 via-slate-900/90 to-emerald-950/30">
+                    <div class="flex items-center justify-between gap-2.5">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-9 h-9 rounded-2xl bg-cyan-500/20 border border-cyan-400/40 text-cyan-300 flex items-center justify-center shrink-0">
+                                <i class="fa-solid fa-wand-magic-sparkles text-sm"></i>
+                            </div>
+                            <div class="min-w-0">
+                                <h3 class="text-xs font-black text-white truncate">Interactive App Spotlight Tour</h3>
+                                <p class="text-[10px] text-slate-400 truncate">Step-by-step hover walkthrough in EN / हिंदी</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="startSpotlightTour(true)"
+                            class="AirClickable px-3 py-1.5 rounded-xl bg-gradient-to-r from-cyan-400 to-emerald-400 text-slate-950 font-black text-[10px] shrink-0 shadow-md shadow-cyan-500/20 active:scale-95 transition">
+                            Replay Tour
+                        </button>
+                    </div>
+                </div>
+
                 <!-- 4. Version & Developer Footer -->
                 <div class="p-4 rounded-3xl bg-slate-900/60 border border-slate-800/80 text-center space-y-1.5">
                     <div class="flex items-center justify-center gap-1.5 text-xs font-black text-white">
@@ -1788,7 +2066,7 @@
         </main>
 
         <!-- 4. BOTTOM NAVIGATION (Home | Settings | Gestures | More) -->
-        <nav class="shrink-0 bg-[#04070f] border-t border-slate-800 px-2 sm:px-3 py-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] z-[9000] relative select-none">
+        <nav id="app-bottom-nav" class="shrink-0 bg-[#04070f] border-t border-slate-800 px-2 sm:px-3 py-2 pb-[max(0.75rem,env(safe-area-inset-bottom))] z-[9000] relative select-none">
             <div class="grid grid-cols-4 gap-1 sm:gap-1.5">
                 <button type="button" onclick="switchTab('launcher')" id="nav-launcher" class="AirClickable min-h-[48px] py-2 px-0.5 rounded-xl bg-cyan-500/15 text-cyan-400 font-extrabold text-[9px] sm:text-[10px] flex flex-col items-center justify-center gap-0.5 active:scale-95 transition cursor-pointer select-none touch-manipulation">
                     <i class="fa-solid fa-house text-sm pointer-events-none"></i>
@@ -3226,8 +3504,12 @@
                 handled = true;
             }
             const holdMenu = document.getElementById('fold-hold-menu');
-            if (holdMenu && holdMenu.classList.contains('menu-active')) {
+            if (holdMenu && (holdMenu.classList.contains('active') || holdMenu.classList.contains('menu-active'))) {
                 closeFoldHoldMenu();
+                handled = true;
+            }
+            if (window.isSpotlightTourActive) {
+                finishSpotlightTour(true);
                 handled = true;
             }
             
@@ -5187,6 +5469,7 @@
                     m.classList.remove('flex');
                 }
                 localStorage.setItem('aero_perm_prompted', '1');
+                maybeStartFirstLaunchTour(320);
                 return;
             }
 
@@ -5229,6 +5512,7 @@
             }
             localStorage.setItem('aero_perm_prompted', '1');
             showToast('✅', 'Permissions Ready', 'Tap START button to activate Hand Control');
+            maybeStartFirstLaunchTour(320);
         }
 
         window.onNativePermissionsResult = function() {
@@ -5453,12 +5737,14 @@
         window.currentTab = 'launcher';
 
         let tabSwitchCountForAd = 0;
-        function switchTab(tab) {
-            tabSwitchCountForAd++;
-            // Show interstitial ad smoothly every 4th tab switch (healthy user frequency)
-            if (tabSwitchCountForAd % 4 === 0) {
-                if (window.AndroidBridge && window.AndroidBridge.showInterstitialAd) {
-                    try { window.AndroidBridge.showInterstitialAd(); } catch (e) {}
+        function switchTab(tab, isTourSwitch = false) {
+            if (!window.isSpotlightTourActive && !isTourSwitch) {
+                tabSwitchCountForAd++;
+                // Show interstitial ad smoothly every 4th tab switch (healthy user frequency)
+                if (tabSwitchCountForAd % 4 === 0) {
+                    if (window.AndroidBridge && window.AndroidBridge.showInterstitialAd) {
+                        try { window.AndroidBridge.showInterstitialAd(); } catch (e) {}
+                    }
                 }
             }
             currentTab = tab;
@@ -5602,18 +5888,20 @@
             const list = filter === 'ALL' ? HAND_GESTURE_GUIDE : HAND_GESTURE_GUIDE.filter(g => g.category === filter);
             const container = document.getElementById('gesture-guide-cards');
             if (!container) return;
-            container.innerHTML = list.map(g => `
-                <div class="module-card flex flex-col gap-3">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="px-2.5 py-0.5 rounded-full border text-[9px] font-extrabold uppercase ${g.badgeColor}">${g.badge}</span>
-                        <span class="text-[10px] font-bold text-cyan-300">${g.actionLabel}</span>
-                    </div>
+            container.innerHTML = list.map((g, idx) => `
+                <div ${idx === 0 ? 'id="tour-first-gesture-card"' : ''} class="module-card flex flex-col gap-3">
+                    <div ${idx === 0 ? 'id="tour-first-gesture-preview"' : ''} class="flex flex-col gap-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="px-2.5 py-0.5 rounded-full border text-[9px] font-extrabold uppercase ${g.badgeColor}">${g.badge}</span>
+                            <span class="text-[10px] font-bold text-cyan-300">${g.actionLabel}</span>
+                        </div>
 
-                    <div>
-                        <h3 class="text-sm font-black text-white">${g.title}</h3>
-                    </div>
+                        <div>
+                            <h3 class="text-sm font-black text-white">${g.title}</h3>
+                        </div>
 
-                    ${g.stageHtml}
+                        ${g.stageHtml}
+                    </div>
 
                     <p class="text-[11px] text-slate-300 leading-relaxed bg-slate-900/70 p-2.5 rounded-xl border border-white/5">
                         <strong class="text-white">How to do it:</strong> ${g.howTo}
@@ -6177,6 +6465,12 @@
         }
 
         function showAeroOtaModal(versionName, isForce, changelogArr) {
+            const startupModal = document.getElementById('startup-permission-modal');
+            const isStartupOpen = startupModal && !startupModal.classList.contains('hidden') && startupModal.style.display !== 'none';
+            if (window.isSpotlightTourActive || isStartupOpen) {
+                window._deferredOtaArgs = [versionName, isForce, changelogArr];
+                return;
+            }
             const modal = document.getElementById('aero-ota-update-modal');
             if (!modal) return;
             const title = document.getElementById('ota-title');
@@ -6443,11 +6737,677 @@
             if (elHud) elHud.textContent = `${localStorage.getItem('aero_hud_custom_size') || '52'}px (Clean)`;
         }
 
+        // =====================================================================
+        // INTERACTIVE FIRST-LAUNCH SPOTLIGHT HOVER TOUR ENGINE
+        // =====================================================================
+        window.isSpotlightTourActive = false;
+        let spotlightTourIndex = 0;
+        let spotlightTourLang = localStorage.getItem('aero_tour_lang') || 'en';
+        let spotlightSettleTimers = [];
+        let spotlightBoundEl = null;
+        let spotlightResizeBound = false;
+
+        const SPOTLIGHT_TOUR_STEPS = [
+            {
+                selector: '#hero-start-btn',
+                tab: 'launcher',
+                shape: 'circle',
+                pad: 10,
+                passthrough: false,
+                preferMainAlign: 'top',
+                icon: 'fa-power-off',
+                beaconIcon: 'fa-hand-pointer',
+                accentBg: 'bg-emerald-500/20 border-emerald-400/40 text-emerald-300',
+                en: {
+                    tag: 'Power Core • 1 / 7',
+                    title: 'Tap START to Activate Hand Control',
+                    desc: 'One tap starts on-device AI camera hand tracking in the background so you can control Reels, Shorts & any app touchlessly.',
+                    hint: '✨ Tip: Hold your hand 1–2 ft from front camera after starting!',
+                    hoverMsg: '✨ Spotlight Active! Tap Next to check required setup →'
+                },
+                hi: {
+                    tag: 'मुख्य बटन • 1 / 7',
+                    title: 'START दबाकर हैंड कंट्रोल चालू करें',
+                    desc: 'एक टैप से AI कैमरा हैंड ट्रैकिंग चालू हो जाती है। फिर आप बिना स्क्रीन छुए Instagram Reels, YouTube व ऐप्स चला सकते हैं।',
+                    hint: '✨ टिप: स्टार्ट करने के बाद हाथ को कैमरे से 1–2 फीट दूर रखें!',
+                    hoverMsg: '✨ बढ़िया! अब आगे बढ़ने के लिए Next दबाएं →'
+                }
+            },
+            {
+                selector: '#home-perm-card',
+                tab: 'launcher',
+                shape: 'card',
+                pad: 6,
+                passthrough: true,
+                preferMainAlign: 'bottom',
+                icon: 'fa-shield-halved',
+                beaconIcon: 'fa-toggle-on',
+                accentBg: 'bg-cyan-500/20 border-cyan-400/40 text-cyan-300',
+                en: {
+                    tag: 'Required Setup • 2 / 7',
+                    title: 'Enable Gesture & Overlay Permissions',
+                    desc: 'Turn ON "1. Gesture Service" for scrolling, Back & Home actions, and "2. Floating Overlay" for the compact floating hand HUD.',
+                    hint: '👆 Interactive: You can tap ENABLE directly inside this highlight!',
+                    hoverMsg: '👆 Permissions box highlighted — tap ENABLE or Next!'
+                },
+                hi: {
+                    tag: 'जरूरी परमिशन • 2 / 7',
+                    title: 'Gesture Service और Overlay ऑन करें',
+                    desc: 'रील्स स्क्रॉल, Back व Home के लिए "1. Gesture Service" और दूसरे ऐप्स पर छोटे हैंड पॉपअप के लिए "2. Floating Overlay" ऑन करें।',
+                    hint: '👆 इंटरैक्टिव: आप सीधे बॉक्स के अंदर ENABLE पर टैप कर सकते हैं!',
+                    hoverMsg: '👆 परमिशन कार्ड सक्रिय है — ENABLE या Next दबाएं!'
+                }
+            },
+            {
+                selector: '#header-quick-pills',
+                tab: 'launcher',
+                shape: 'pill',
+                pad: 6,
+                passthrough: false,
+                preferMainAlign: 'none',
+                icon: 'fa-sliders',
+                beaconIcon: 'fa-expand',
+                accentBg: 'bg-indigo-500/20 border-indigo-400/40 text-indigo-300',
+                en: {
+                    tag: 'Quick Tools • 3 / 7',
+                    title: 'Hold Menu & HUD Size',
+                    desc: '"Hold Menu" opens Volume, Recents, Back & Sleep shortcuts. "HUD Size" adjusts how compact (50px–88px) the floating hand popup looks.',
+                    hint: '⚡ Air Shortcut: Long-pinch Thumb+Index for 1.8s anytime!',
+                    hoverMsg: '⚡ Great! Quick Hold Menu & HUD sliders stay 1 tap away!'
+                },
+                hi: {
+                    tag: 'क्विक टूल्स • 3 / 7',
+                    title: 'Hold Menu और HUD साइज सेट करें',
+                    desc: '"Hold Menu" से Volume, Recents, Back और Sleep कंट्रोल खोलें। "HUD Size" से फ्लोटिंग हैंड पॉपअप (50px–88px) छोटा या बड़ा करें।',
+                    hint: '⚡ शॉर्टकट: हवा में 1.8 सेकंड Pinch होल्ड करने पर भी मेन्यू खुलता है!',
+                    hoverMsg: '⚡ शानदार! दोनों क्विक शॉर्टकट यहीं ऊपर मौजूद हैं!'
+                }
+            },
+            {
+                selector: '#home-tutorial-banner',
+                tab: 'launcher',
+                shape: 'card',
+                pad: 6,
+                passthrough: false,
+                preferMainAlign: 'center',
+                icon: 'fa-circle-play',
+                beaconIcon: 'fa-play',
+                accentBg: 'bg-rose-500/20 border-rose-400/40 text-rose-300',
+                en: {
+                    tag: '2-Min Demo • 4 / 7',
+                    title: 'Watch In-App Video Guide',
+                    desc: 'Need a quick visual demo? Tap WATCH anytime to view proper hand angle, finger fold motion & distance tips inside the app.',
+                    hint: '🎬 Covers Instagram Reels, YouTube Shorts & Air Tap gestures!',
+                    hoverMsg: '🎬 Tap WATCH anytime after this tour for the video demo!'
+                },
+                hi: {
+                    tag: 'वीडियो गाइड • 4 / 7',
+                    title: '2 मिनट का वीडियो ट्यूटोरियल देखें',
+                    desc: 'सही तरीके से हाथ चलाने और उंगली मोड़ने की गति समझने के लिए आप कभी भी WATCH दबाकर ऐप में वीडियो देख सकते हैं।',
+                    hint: '🎬 इसमें Reels, Shorts और Air Tap सभी जेस्चर दिखाए गए हैं!',
+                    hoverMsg: '🎬 टूर के बाद WATCH दबाकर कभी भी वीडियो देख सकते हैं!'
+                }
+            },
+            {
+                selector: '#tour-settings-tabs',
+                tab: 'settings',
+                shape: 'pill',
+                pad: 6,
+                passthrough: true,
+                preferMainAlign: 'top',
+                icon: 'fa-sliders',
+                beaconIcon: 'fa-hand-pointer',
+                accentBg: 'bg-blue-500/20 border-blue-400/40 text-blue-300',
+                onBeforeStep: () => {
+                    if (typeof switchSettingsTab === 'function') switchSettingsTab('gestures');
+                },
+                en: {
+                    tag: 'Settings Hub • 5 / 7',
+                    title: 'Customize Speed, HUD & Apps',
+                    desc: 'Switch tabs here: Gestures (12 speed/sensitivity sliders & App Settings picker), Indicator (HUD opacity/position), & Controls layout.',
+                    hint: '👆 Interactive: Tap Gestures, Indicator or Controls pills to peek!',
+                    hoverMsg: '👆 Try tapping the Settings pills right inside the spotlight!'
+                },
+                hi: {
+                    tag: 'कस्टमाइजेशन • 5 / 7',
+                    title: 'स्पीड, इंडिकेटर और ऐप्स सेट करें',
+                    desc: 'यहाँ से Gestures (12 स्पीड स्लाइडर व App Settings), Indicator (पारदर्शिता व जगह), और Controls को अपनी पसंद से बदलें।',
+                    hint: '👆 इंटरैक्टिव: आप किसी भी सेटिंग टैब को टैप करके देख सकते हैं!',
+                    hoverMsg: '👆 आप ऊपर दिए सेटिंग टैब्स को सीधे दबाकर देख सकते हैं!'
+                }
+            },
+            {
+                selector: '#tour-first-gesture-preview',
+                tab: 'guide',
+                shape: 'card',
+                pad: 7,
+                passthrough: true,
+                preferMainAlign: 'top',
+                icon: 'fa-hand-sparkles',
+                beaconIcon: 'fa-bolt',
+                accentBg: 'bg-cyan-500/20 border-cyan-400/40 text-cyan-300',
+                onBeforeStep: () => {
+                    if (typeof renderGestureCards === 'function') renderGestureCards('ALL');
+                },
+                en: {
+                    tag: '7 Air Gestures • 6 / 7',
+                    title: 'Learn & Test Touchless Gestures',
+                    desc: '☝️ 1-Finger Fold = Next Reel • ✌️ 2-Finger = Prev • 👍 Like • 👌 Air Tap • ✋➔🤘➔✋ Back • ✋➔✊➔✋ Home!',
+                    hint: '⚡ Live animations below show every hand gesture step-by-step!',
+                    hoverMsg: '⚡ Nice! Live animations make every air gesture super easy!'
+                },
+                hi: {
+                    tag: '7 एयर जेस्चर • 6 / 7',
+                    title: 'सभी 7 आसान जेस्चर सीखें और टेस्ट करें',
+                    desc: '☝️ 1 उंगली मोड़ें = अगला रील • ✌️ 2 उंगली = पिछला • 👍 लाइक • 👌 टैप • ✋➔🤘➔✋ Back • ✋➔✊➔✋ Home!',
+                    hint: '⚡ नीचे दिए लाइव एनिमेशन देखकर हर जेस्चर तुरंत सीखें!',
+                    hoverMsg: '⚡ बढ़िया! एनिमेशन देखकर आप हर जेस्चर तुरंत सीख सकते हैं!'
+                }
+            },
+            {
+                selector: '#app-bottom-nav',
+                tab: 'launcher',
+                shape: 'card',
+                pad: 5,
+                passthrough: false,
+                preferMainAlign: 'none',
+                icon: 'fa-compass',
+                beaconIcon: 'fa-rocket',
+                accentBg: 'bg-emerald-500/20 border-emerald-400/40 text-emerald-300',
+                en: {
+                    tag: 'All Set • 7 / 7',
+                    title: 'Navigate & Replay Anytime',
+                    desc: 'Switch smoothly between Home, Settings, Gestures & More (Privacy & Permission toggles). Tap the "?" icon in header to replay this tour anytime!',
+                    hint: '🚀 Tap "Finish & Start" below to begin your touchless experience!',
+                    hoverMsg: '🚀 Ready! Tap "Finish & Start" to launch AeroSense AI!'
+                },
+                hi: {
+                    tag: 'सब तैयार है • 7 / 7',
+                    title: 'नीचे के टैब्स और टूर रीप्ले',
+                    desc: 'नीचे से Home, Settings, Gestures और More में आसानी से जाएं। ऊपर (?) बटन या More से आप यह गाइड टूर दोबारा कभी भी देख सकते हैं!',
+                    hint: '🚀 शुरू करने के लिए नीचे "Finish & Start" बटन दबाएं!',
+                    hoverMsg: '🚀 सब तैयार है! "Finish & Start" पर टैप करें!'
+                }
+            }
+        ];
+
+        function clearSpotlightTimers() {
+            while (spotlightSettleTimers.length) {
+                clearTimeout(spotlightSettleTimers.pop());
+            }
+        }
+
+        function setSpotlightTourLang(lang) {
+            spotlightTourLang = (lang === 'hi') ? 'hi' : 'en';
+            try { localStorage.setItem('aero_tour_lang', spotlightTourLang); } catch (e) {}
+            const btnEn = document.getElementById('aero-tour-lang-en');
+            const btnHi = document.getElementById('aero-tour-lang-hi');
+            if (btnEn && btnHi) {
+                btnEn.className = spotlightTourLang === 'en'
+                    ? 'px-1.5 py-0.5 rounded bg-cyan-500 text-slate-950 font-black transition'
+                    : 'px-1.5 py-0.5 rounded text-slate-400 hover:text-white transition';
+                btnHi.className = spotlightTourLang === 'hi'
+                    ? 'px-1.5 py-0.5 rounded bg-cyan-500 text-slate-950 font-black transition'
+                    : 'px-1.5 py-0.5 rounded text-slate-400 hover:text-white transition';
+            }
+            if (window.isSpotlightTourActive) {
+                renderSpotlightTourContent(false);
+                requestAnimationFrame(() => positionSpotlightStepGeometry(true));
+            }
+        }
+
+        function maybeStartFirstLaunchTour(delayMs = 350) {
+            try {
+                if (localStorage.getItem('aero_spotlight_tour_v1_done') === '1') return;
+                if (window.isSpotlightTourActive) return;
+                const startupModal = document.getElementById('startup-permission-modal');
+                const isStartupOpen = startupModal && !startupModal.classList.contains('hidden') && startupModal.style.display !== 'none';
+                if (isStartupOpen) return;
+                setTimeout(() => {
+                    if (!window.isSpotlightTourActive && localStorage.getItem('aero_spotlight_tour_v1_done') !== '1') {
+                        startSpotlightTour(false);
+                    }
+                }, delayMs);
+            } catch (e) {}
+        }
+
+        function startSpotlightTour(isManualReplay = false) {
+            if (window.isSpotlightTourActive && !isManualReplay) return;
+            window.isSpotlightTourActive = true;
+            spotlightTourIndex = 0;
+
+            if (window.AndroidBridge && window.AndroidBridge.setModalState) {
+                try { window.AndroidBridge.setModalState(true); } catch (e) {}
+            }
+
+            // Initialize lang toggle button visuals cleanly
+            setSpotlightTourLang(spotlightTourLang);
+
+            // Wire interactive lens events once
+            bindTourInteractiveControls();
+
+            // Listen to main scroll & window resize cleanly
+            if (!spotlightResizeBound) {
+                spotlightResizeBound = true;
+                window.addEventListener('resize', onTourViewportChange);
+                const mainEl = document.getElementById('app-main-scroll');
+                if (mainEl) {
+                    mainEl.addEventListener('scroll', onTourViewportChange, { passive: true });
+                }
+            }
+
+            goToSpotlightStep(0);
+            try { playGestureTone(660, 0.06); } catch (e) {}
+        }
+
+        function onTourViewportChange() {
+            if (!window.isSpotlightTourActive) return;
+            requestAnimationFrame(() => positionSpotlightStepGeometry(true));
+        }
+
+        let _tourLensBound = false;
+        function bindTourInteractiveControls() {
+            if (_tourLensBound) return;
+            _tourLensBound = true;
+            const lens = document.getElementById('aero-tour-lens');
+            if (!lens) return;
+            lens.addEventListener('pointerenter', () => triggerTourHoverFeedback(false));
+            lens.addEventListener('pointerleave', () => clearTourHoverFeedback());
+            lens.addEventListener('touchstart', () => triggerTourHoverFeedback(false), { passive: true });
+            lens.addEventListener('click', (e) => {
+                e.stopPropagation();
+                triggerTourHoverFeedback(true);
+            });
+        }
+
+        function unbindPassthroughHover() {
+            if (spotlightBoundEl) {
+                spotlightBoundEl.removeEventListener('pointerenter', _onPassthroughEnter);
+                spotlightBoundEl.removeEventListener('pointerleave', _onPassthroughLeave);
+                spotlightBoundEl.removeEventListener('touchstart', _onPassthroughTouch);
+                spotlightBoundEl = null;
+            }
+        }
+        function _onPassthroughEnter() { triggerTourHoverFeedback(false); }
+        function _onPassthroughLeave() { clearTourHoverFeedback(); }
+        function _onPassthroughTouch() { triggerTourHoverFeedback(true); }
+
+        function triggerTourHoverFeedback(isTap = false) {
+            if (!window.isSpotlightTourActive) return;
+            const spotlight = document.getElementById('aero-tour-spotlight');
+            const ripple = document.getElementById('aero-tour-ripple');
+            const hintBar = document.getElementById('aero-tour-hint-bar');
+            const hintText = document.getElementById('aero-tour-hint-text');
+            const step = SPOTLIGHT_TOUR_STEPS[spotlightTourIndex];
+            if (!step) return;
+
+            if (spotlight) spotlight.classList.add('is-hovered');
+
+            if (isTap) {
+                if (ripple) {
+                    ripple.classList.remove('firing');
+                    void ripple.offsetWidth;
+                    ripple.classList.add('firing');
+                }
+                try { playGestureTone(740, 0.045); } catch (e) {}
+                const copy = step[spotlightTourLang] || step.en;
+                if (hintText && copy.hoverMsg) {
+                    hintText.textContent = copy.hoverMsg;
+                }
+                if (hintBar) {
+                    hintBar.className = 'mt-2.5 px-2.5 py-1.5 rounded-xl bg-emerald-500/20 border border-emerald-400/50 flex items-center gap-2 text-[10px] font-extrabold text-emerald-200 transition-all duration-200';
+                }
+            }
+        }
+
+        function clearTourHoverFeedback() {
+            const spotlight = document.getElementById('aero-tour-spotlight');
+            if (spotlight) spotlight.classList.remove('is-hovered');
+        }
+
+        function handleTourOutsideTap() {
+            const tip = document.getElementById('aero-tour-tooltip');
+            if (!tip) return;
+            tip.classList.remove('nudged');
+            void tip.offsetWidth;
+            tip.classList.add('nudged');
+            try { playGestureTone(420, 0.035); } catch (e) {}
+        }
+
+        function nextSpotlightStep() {
+            if (!window.isSpotlightTourActive) return;
+            try { playGestureTone(680, 0.045); } catch (e) {}
+            if (spotlightTourIndex >= SPOTLIGHT_TOUR_STEPS.length - 1) {
+                finishSpotlightTour(false);
+            } else {
+                goToSpotlightStep(spotlightTourIndex + 1);
+            }
+        }
+
+        function prevSpotlightStep() {
+            if (!window.isSpotlightTourActive) return;
+            if (spotlightTourIndex <= 0) return;
+            try { playGestureTone(560, 0.04); } catch (e) {}
+            goToSpotlightStep(spotlightTourIndex - 1);
+        }
+
+        function goToSpotlightStep(idx) {
+            spotlightTourIndex = Math.max(0, Math.min(SPOTLIGHT_TOUR_STEPS.length - 1, idx));
+            const step = SPOTLIGHT_TOUR_STEPS[spotlightTourIndex];
+            clearSpotlightTimers();
+            unbindPassthroughHover();
+            clearTourHoverFeedback();
+
+            // 1. Switch tab cleanly without triggering ad counter
+            if (step.tab && typeof switchTab === 'function') {
+                switchTab(step.tab, true);
+            }
+            if (typeof step.onBeforeStep === 'function') {
+                try { step.onBeforeStep(); } catch (e) {}
+            }
+
+            // 2. Render tooltip text & dots
+            renderSpotlightTourContent(true);
+
+            // 3. Scroll target into optimal position inside <main> & animate spotlight lock
+            const mainEl = document.getElementById('app-main-scroll');
+            if (mainEl && step.preferMainAlign === 'none') {
+                mainEl.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            requestAnimationFrame(() => {
+                const target = document.querySelector(step.selector);
+                if (target) {
+                    scrollTargetForSpotlight(target, step);
+                    if (step.passthrough) {
+                        spotlightBoundEl = target;
+                        target.addEventListener('pointerenter', _onPassthroughEnter);
+                        target.addEventListener('pointerleave', _onPassthroughLeave);
+                        target.addEventListener('touchstart', _onPassthroughTouch, { passive: true });
+                    }
+                }
+                positionSpotlightStepGeometry(false);
+                // Re-lock smoothly as <main> smooth scroll completes
+                [120, 260, 420, 580].forEach(ms => {
+                    spotlightSettleTimers.push(setTimeout(() => {
+                        if (window.isSpotlightTourActive) {
+                            positionSpotlightStepGeometry(true);
+                        }
+                    }, ms));
+                });
+            });
+        }
+
+        function scrollTargetForSpotlight(targetEl, step) {
+            const mainEl = document.getElementById('app-main-scroll');
+            if (!mainEl || !mainEl.contains(targetEl)) return;
+            const mRect = mainEl.getBoundingClientRect();
+            const tRect = targetEl.getBoundingClientRect();
+            const targetTopInScroll = (tRect.top - mRect.top) + mainEl.scrollTop;
+
+            if (step.preferMainAlign === 'top') {
+                const dest = Math.max(0, targetTopInScroll - 10);
+                mainEl.scrollTo({ top: dest, behavior: 'smooth' });
+            } else if (step.preferMainAlign === 'bottom') {
+                const dest = Math.max(0, targetTopInScroll - Math.max(0, mRect.height - tRect.height - 12));
+                mainEl.scrollTo({ top: dest, behavior: 'smooth' });
+            } else {
+                const dest = Math.max(0, targetTopInScroll - Math.max(10, (mRect.height - tRect.height) * 0.35));
+                mainEl.scrollTo({ top: dest, behavior: 'smooth' });
+            }
+        }
+
+        function renderSpotlightTourContent(resetHint = true) {
+            const step = SPOTLIGHT_TOUR_STEPS[spotlightTourIndex];
+            if (!step) return;
+            const isHi = spotlightTourLang === 'hi';
+            const copy = isHi ? step.hi : step.en;
+            const isFirst = spotlightTourIndex === 0;
+            const isLast = spotlightTourIndex === SPOTLIGHT_TOUR_STEPS.length - 1;
+
+            const badge = document.getElementById('aero-tour-step-badge');
+            const title = document.getElementById('aero-tour-title');
+            const desc = document.getElementById('aero-tour-desc');
+            const icon = document.getElementById('aero-tour-icon');
+            const iconWrap = document.getElementById('aero-tour-icon-wrap');
+            const beaconIcon = document.getElementById('aero-tour-beacon-icon');
+            const hintText = document.getElementById('aero-tour-hint-text');
+            const hintBar = document.getElementById('aero-tour-hint-bar');
+            const skipBtn = document.getElementById('aero-tour-skip-btn');
+            const prevBtn = document.getElementById('aero-tour-prev-btn');
+            const prevLbl = document.getElementById('aero-tour-prev-label');
+            const nextLbl = document.getElementById('aero-tour-next-label');
+            const nextIcon = document.getElementById('aero-tour-next-icon');
+            const dotsEl = document.getElementById('aero-tour-dots');
+
+            if (badge) badge.textContent = copy.tag;
+            if (title) title.textContent = copy.title;
+            if (desc) desc.textContent = copy.desc;
+            if (icon) icon.className = `${step.icon.includes('fa-brands') ? '' : 'fa-solid '}${step.icon}`;
+            if (iconWrap) iconWrap.className = `w-7 h-7 rounded-xl border flex items-center justify-center text-xs shrink-0 aero-tour-icon-float ${step.accentBg}`;
+            if (beaconIcon) beaconIcon.className = `fa-solid ${step.beaconIcon || 'fa-hand-pointer'}`;
+
+            if (resetHint) {
+                if (hintText) hintText.textContent = copy.hint;
+                if (hintBar) hintBar.className = 'mt-2.5 px-2.5 py-1.5 rounded-xl bg-cyan-500/10 border border-cyan-500/25 flex items-center gap-2 text-[10px] font-bold text-cyan-200 transition-all duration-200';
+            }
+
+            if (skipBtn) skipBtn.textContent = isHi ? 'स्किप' : 'Skip';
+            if (prevBtn) prevBtn.classList.toggle('hidden', isFirst);
+            if (prevLbl) prevLbl.textContent = isHi ? 'पीछे' : 'Back';
+            if (nextLbl) {
+                if (isLast) nextLbl.textContent = isHi ? 'शुरू करें' : 'Finish & Start';
+                else nextLbl.textContent = isHi ? 'आगे बढ़ें' : 'Next';
+            }
+            if (nextIcon) {
+                nextIcon.className = isLast ? 'fa-solid fa-rocket text-[10px]' : 'fa-solid fa-arrow-right text-[10px]';
+            }
+
+            if (dotsEl) {
+                dotsEl.innerHTML = SPOTLIGHT_TOUR_STEPS.map((_, i) => {
+                    const active = i === spotlightTourIndex;
+                    return `<button type="button" onclick="goToSpotlightStep(${i})" aria-label="Step ${i + 1}"
+                        class="h-2 rounded-full transition-all duration-300 ${active ? 'w-5 bg-cyan-400 shadow-sm shadow-cyan-400/60' : 'w-2 bg-slate-700 hover:bg-slate-500'}"></button>`;
+                }).join('');
+            }
+        }
+
+        function positionSpotlightStepGeometry(isAdjust = false) {
+            if (!window.isSpotlightTourActive) return;
+            const step = SPOTLIGHT_TOUR_STEPS[spotlightTourIndex];
+            if (!step) return;
+
+            const spotlight = document.getElementById('aero-tour-spotlight');
+            const lens = document.getElementById('aero-tour-lens');
+            const beacon = document.getElementById('aero-tour-hover-beacon');
+            const tip = document.getElementById('aero-tour-tooltip');
+            const arrow = document.getElementById('aero-tour-arrow');
+            const shTop = document.getElementById('aero-tour-shield-top');
+            const shRight = document.getElementById('aero-tour-shield-right');
+            const shBottom = document.getElementById('aero-tour-shield-bottom');
+            const shLeft = document.getElementById('aero-tour-shield-left');
+            if (!spotlight || !tip) return;
+
+            const vw = window.innerWidth || 360;
+            const vh = window.innerHeight || 640;
+            const target = document.querySelector(step.selector);
+
+            // Show layers so measurements are accurate
+            spotlight.style.display = 'block';
+            spotlight.classList.add('active');
+            tip.style.display = 'block';
+            tip.classList.add('active');
+
+            if (!target) return;
+            const r = target.getBoundingClientRect();
+            const pad = step.pad || 6;
+
+            // Clamp spotlight inside screen cleanly
+            const sLeft = Math.max(4, r.left - pad);
+            const sTop = Math.max(4, r.top - pad);
+            const sRight = Math.min(vw - 4, r.right + pad);
+            const sBottom = Math.min(vh - 4, r.bottom + pad);
+            const sWidth = Math.max(24, sRight - sLeft);
+            const sHeight = Math.max(24, sBottom - sTop);
+
+            // Compute shape radius
+            let radius = '20px';
+            if (step.shape === 'circle') radius = '9999px';
+            else if (step.shape === 'pill') radius = '18px';
+            else if (step.shape === 'card') radius = '24px';
+
+            spotlight.style.left = `${sLeft}px`;
+            spotlight.style.top = `${sTop}px`;
+            spotlight.style.width = `${sWidth}px`;
+            spotlight.style.height = `${sHeight}px`;
+            spotlight.style.borderRadius = radius;
+
+            // Position 4 touch-blocking perimeter shields around spotlight box
+            [shTop, shRight, shBottom, shLeft].forEach(sh => {
+                if (sh) sh.style.display = 'block';
+            });
+            if (shTop) {
+                shTop.style.top = '0px';
+                shTop.style.left = '0px';
+                shTop.style.width = `${vw}px`;
+                shTop.style.height = `${Math.max(0, sTop)}px`;
+            }
+            if (shBottom) {
+                shBottom.style.top = `${sBottom}px`;
+                shBottom.style.left = '0px';
+                shBottom.style.width = `${vw}px`;
+                shBottom.style.height = `${Math.max(0, vh - sBottom)}px`;
+            }
+            if (shLeft) {
+                shLeft.style.top = `${sTop}px`;
+                shLeft.style.left = '0px';
+                shLeft.style.width = `${Math.max(0, sLeft)}px`;
+                shLeft.style.height = `${sHeight}px`;
+            }
+            if (shRight) {
+                shRight.style.top = `${sTop}px`;
+                shRight.style.left = `${sRight}px`;
+                shRight.style.width = `${Math.max(0, vw - sRight)}px`;
+                shRight.style.height = `${sHeight}px`;
+            }
+
+            // Position Interactive Hover Lens over spotlight
+            if (lens) {
+                lens.style.display = 'block';
+                lens.style.left = `${sLeft}px`;
+                lens.style.top = `${sTop}px`;
+                lens.style.width = `${sWidth}px`;
+                lens.style.height = `${sHeight}px`;
+                lens.style.borderRadius = radius;
+                lens.style.pointerEvents = step.passthrough ? 'none' : 'auto';
+            }
+
+            // Position Hover Beacon smoothly on corner of spotlight
+            if (beacon) {
+                beacon.style.display = 'block';
+                const bX = Math.min(vw - 38, Math.max(8, sRight - 18));
+                const bY = Math.min(vh - 38, Math.max(8, sBottom - 18));
+                beacon.style.left = `${bX}px`;
+                beacon.style.top = `${bY}px`;
+            }
+
+            // Measure tooltip card & position intelligently above or below spotlight
+            const tipRect = tip.getBoundingClientRect();
+            const tipW = tipRect.width || Math.min(344, vw - 24);
+            const tipH = tipRect.height || 195;
+            const gap = 14;
+
+            const spaceBelow = vh - sBottom - 10;
+            const spaceAbove = sTop - 10;
+            const placeBelow = spaceBelow >= tipH + gap || spaceBelow >= spaceAbove;
+
+            let tipTop;
+            if (placeBelow) {
+                tipTop = Math.min(vh - tipH - 10, sBottom + gap);
+            } else {
+                tipTop = Math.max(10, sTop - tipH - gap);
+            }
+            tipTop = Math.max(10, Math.min(vh - tipH - 10, tipTop));
+
+            const targetCenterX = sLeft + (sWidth / 2);
+            const tipLeft = Math.max(12, Math.min(vw - tipW - 12, targetCenterX - (tipW / 2)));
+
+            tip.style.left = `${tipLeft}px`;
+            tip.style.top = `${tipTop}px`;
+
+            if (arrow) {
+                const arrowLeft = Math.max(22, Math.min(tipW - 36, targetCenterX - tipLeft - 7));
+                arrow.style.left = `${arrowLeft}px`;
+                if (placeBelow) {
+                    arrow.classList.add('arrow-top');
+                    arrow.classList.remove('arrow-bottom');
+                } else {
+                    arrow.classList.add('arrow-bottom');
+                    arrow.classList.remove('arrow-top');
+                }
+            }
+        }
+
+        function finishSpotlightTour(skipped = false) {
+            if (!window.isSpotlightTourActive) return;
+            window.isSpotlightTourActive = false;
+            clearSpotlightTimers();
+            unbindPassthroughHover();
+            clearTourHoverFeedback();
+
+            try { localStorage.setItem('aero_spotlight_tour_v1_done', '1'); } catch (e) {}
+
+            const els = [
+                'aero-tour-spotlight',
+                'aero-tour-lens',
+                'aero-tour-hover-beacon',
+                'aero-tour-tooltip',
+                'aero-tour-shield-top',
+                'aero-tour-shield-right',
+                'aero-tour-shield-bottom',
+                'aero-tour-shield-left'
+            ];
+            els.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.classList.remove('active');
+                    el.style.display = 'none';
+                }
+            });
+
+            if (window.AndroidBridge && window.AndroidBridge.setModalState) {
+                try { window.AndroidBridge.setModalState(false); } catch (e) {}
+            }
+
+            // Always return cleanly to Home launcher ready to tap START
+            if (typeof switchTab === 'function' && currentTab !== 'launcher') {
+                switchTab('launcher', true);
+            }
+            const mainEl = document.getElementById('app-main-scroll');
+            if (mainEl) mainEl.scrollTo({ top: 0, behavior: 'smooth' });
+
+            if (!skipped) {
+                try { playGestureTone(820, 0.08); } catch (e) {}
+                showToast('🚀', 'Tour Complete', 'You are all set! Tap START to activate Hand Control');
+            } else {
+                showToast('✓', 'Guide Closed', 'Tap (?) in header anytime to replay the tour');
+            }
+
+            // Flush any deferred OTA popup after tour completes cleanly
+            if (window._deferredOtaArgs && Array.isArray(window._deferredOtaArgs)) {
+                const args = window._deferredOtaArgs;
+                window._deferredOtaArgs = null;
+                setTimeout(() => showAeroOtaModal(args[0], args[1], args[2]), 650);
+            }
+        }
+        window.startSpotlightTour = startSpotlightTour;
+        window.finishSpotlightTour = finishSpotlightTour;
+
         window.onload = () => {
             if (window.AeroAnalytics) {
                 window.AeroAnalytics.init();
             }
-            switchTab('launcher');
+            switchTab('launcher', true);
             renderUserApps();
             refreshNativePermissionStatus();
                         renderSettingsUI();
@@ -6464,6 +7424,8 @@
             }
             if (!localStorage.getItem('aero_perm_prompted')) {
                 openStartupPermissionModal();
+            } else {
+                maybeStartFirstLaunchTour(650);
             }
             // Background pre-warm: pre-instantiate and compile MediaPipe Hands WASM so engine starts instantly
             setTimeout(() => {
